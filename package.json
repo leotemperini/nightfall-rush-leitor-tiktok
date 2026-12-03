@@ -1,0 +1,16 @@
+{
+  "name": "nightfall-leitor-tiktok",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Leitor da live do TikTok para o Modo Live do Nightfall Rush. Programa separado do jogo; fala com ele por linhas JSON na entrada e saída padrão.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "index.mjs",
+  "dependencies": {
+    "tiktok-live-connector": "2.5.0"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node --test test/"
+  }
+}
