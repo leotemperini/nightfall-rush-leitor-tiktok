@@ -24,3 +24,13 @@ test('3 erros de live fora do ar seguidos param as tentativas; conectar zera', (
   // queda de rede nunca para de tentar
   for (let i = 0; i < 10; i++) assert.equal(r.fail('rede').stop, false);
 });
+
+// tiktok-live-connector 2.5: conta fora do ar e @ inexistente chegam assim (visto em 03/12/2026)
+test('"sem Room ID" do tiktok-live-connector 2.5 é live fora do ar, não queda de rede', () => {
+  const e = new Error('Failed to retrieve Room ID from all sources.');
+  e.config = { requestErrs: [new Error('[fetchRoomInfoApiLiveRoute] API Error 19881007 (user_not_found)')] };
+  assert.equal(classify(e), 'offline');
+  assert.equal(classify(new Error('[fetchRoomInfoApiLiveRoute] API Error 19881007 (user_not_found)')), 'offline');
+  // sem internet continua sendo rede (tenta de novo sem desistir)
+  assert.equal(classify(new Error('[Connect Error] Failed to connect to sign server. connect ECONNREFUSED 127.0.0.1:9')), 'rede');
+});

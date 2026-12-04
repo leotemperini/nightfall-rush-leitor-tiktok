@@ -13,7 +13,12 @@ export function retryDelay(attempt) {
 export function classify(err) {
   const name = err?.name ?? '';
   const msg = String(err?.message ?? '').toLowerCase();
-  if (name === 'UserOfflineError' || /offline|isn't online|not online|not found|does not exist|no live/.test(msg)) return 'offline';
+  // "sem Room ID" / user_not_found: é como o tiktok-live-connector 2.5 responde para conta fora do ar ou @ inexistente
+  if (
+    name === 'UserOfflineError' ||
+    /offline|isn't online|not online|not found|not_found|does not exist|no live|retrieve room id/.test(msg)
+  )
+    return 'offline';
   return 'rede';
 }
 

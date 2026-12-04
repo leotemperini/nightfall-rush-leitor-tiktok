@@ -29,6 +29,9 @@ function stop() {
 
 function failed(err, id) {
   if (id !== session) return;
+  // detalhe técnico para quem investiga (o jogo mostra só o aviso curto)
+  process.stderr.write(`falha: ${err?.message ?? err}
+`);
   const kind = classify(err);
   const next = retry.fail(kind);
   const c = conn;
