@@ -29,7 +29,8 @@ export function normalize(kind, data) {
       return { tipo: 'presente', ...p, moedas: count(d.diamondCount, 0), quantidade: count(data?.repeatCount, 1), fimCombo: !combo || !!data?.repeatEnd };
     }
     case 'like': {
-      const n = count(data?.likeCount, 0);
+      // TikTok cru (biblioteca 2.x): count; formato antigo: likeCount
+      const n = count(data?.count ?? data?.likeCount, 0);
       return n > 0 ? { tipo: 'curtida', ...p, moedas: 0, quantidade: n, fimCombo: true } : null;
     }
     case 'follow':

@@ -61,3 +61,10 @@ test('formato antigo (uniqueId + profilePicture) continua valendo', () => {
 test('sem @ usa o apelido antes de cair em alguém', () => {
   assert.equal(normalize('follow', { user: { displayId: '', nickname: 'Maria' } }).usuario, 'Maria');
 });
+
+// visto numa live real em 03/12/2026: o TikTok cru manda a quantidade de curtidas em "count"
+test('curtidas no formato do TikTok cru (count)', () => {
+  const e = normalize('like', { user, count: 14, total: '170884' });
+  assert.equal(e.tipo, 'curtida');
+  assert.equal(e.quantidade, 14);
+});
