@@ -6,9 +6,11 @@ const count = (v, min) => (Number.isFinite(v) ? Math.max(min, Math.floor(v)) : m
 
 function person(data) {
   const u = data?.user ?? {};
-  const url = u.profilePicture?.urls?.[0];
+  // biblioteca 2.x entrega o formato do TikTok: @ em displayId e foto em avatarThumb.urlList
+  // (uniqueId/profilePicture eram do formato antigo; ficam como reserva)
+  const url = u.avatarThumb?.urlList?.[0] ?? u.avatarLarge?.urlList?.[0] ?? u.profilePicture?.urls?.[0];
   return {
-    usuario: text(u.uniqueId, 40) || 'alguém',
+    usuario: text(u.displayId, 40) || text(u.uniqueId, 40) || text(u.nickname, 40) || 'alguém',
     foto: typeof url === 'string' && url.startsWith('https://') ? url.slice(0, 500) : '',
   };
 }

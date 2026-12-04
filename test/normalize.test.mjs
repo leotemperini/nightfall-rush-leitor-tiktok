@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalize } from '../normalize.mjs';
 
-const user = { uniqueId: 'fulano', nickname: 'Fulano', profilePicture: { urls: ['https://p16.tiktokcdn.com/a.webp', 'https://x/b.jpg'] } };
+// formato real do tiktok-live-connector 2.5 (proto do TikTok): o @ vem em displayId e a foto em avatarThumb
+const user = { displayId: 'fulano', nickname: 'Fulano', avatarThumb: { urlList: ['https://p16.tiktokcdn.com/a.webp', 'https://x/b.jpg'] } };
 const gift = (o) => ({ user, repeatCount: 1, repeatEnd: 0, giftDetails: { giftName: 'Rose', giftType: 1, diamondCount: 1 }, ...o });
 
 test('rosa em combo ainda não terminou', () => {
@@ -48,4 +49,15 @@ test('foto que não é https não passa; números estranhos viram valores seguro
 test('curtida sem quantidade não vira evento', () => {
   assert.equal(normalize('like', { likeCount: 0 }), null);
   assert.equal(normalize('like', {}), null);
+});
+
+test('formato antigo (uniqueId + profilePicture) continua valendo', () => {
+  const old = { uniqueId: 'velho', profilePicture: { urls: ['https://p16.tiktokcdn.com/v.webp'] } };
+  const e = normalize('follow', { user: old });
+  assert.equal(e.usuario, 'velho');
+  assert.equal(e.foto, 'https://p16.tiktokcdn.com/v.webp');
+});
+
+test('sem @ usa o apelido antes de cair em alguém', () => {
+  assert.equal(normalize('follow', { user: { displayId: '', nickname: 'Maria' } }).usuario, 'Maria');
 });
